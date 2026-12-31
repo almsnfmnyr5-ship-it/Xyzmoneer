@@ -2931,21 +2931,3 @@ $('sfDo').onclick = async () => {
   const observer=new MutationObserver(syncButtons);
   observer.observe($('irrEntryModal'),{attributes:true,attributeFilter:['style','class']});
 })();
-;
-// Remove any legacy floating "سقو جديد" button that may remain in older HTML.
-(function removeLegacyIrrigationFab(){
-  const selectors = ['#floatingIrrBtn', '#irrFab', '.float-btn', '.irrigation-fab', '.irr-fab'];
-  function removeLegacy(){
-    document.querySelectorAll(selectors.join(',')).forEach(el => el.remove());
-    document.querySelectorAll('button, a, div').forEach(el => {
-      if (el.children.length > 2) return;
-      const label = (el.innerText || el.textContent || '').replace(/[💧\s]+/g, '').trim();
-      if (label !== 'سقوجديد') return;
-      const cs = getComputedStyle(el);
-      if (cs.position === 'fixed' || /float|fab/i.test(String(el.className)) || el.id === 'floatingIrrBtn') el.remove();
-    });
-  }
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', removeLegacy, {once:true});
-  else removeLegacy();
-  new MutationObserver(removeLegacy).observe(document.documentElement, {childList:true, subtree:true});
-})();
